@@ -1,0 +1,2116 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Casa Riverside Café & Resto — Brew, Cook & Chill in Bogor</title>
+        <meta
+            name="description"
+            content="Casa Riverside Café & Resto — tempat nongkrong cozy semi-outdoor di pinggir sungai, Bojonggede, Bogor. Masakan Nusantara, Western, kopi spesial. Reservasi langsung via WhatsApp."
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+        <style>
+            :root {
+                --casa-bg: #f7f5f0;
+                --casa-surface: #ffffff;
+                --casa-primary: #2e4d3c;
+                --casa-primary-hover: #223c2e;
+                --casa-accent: #c77a63;
+                --casa-text: #1a1a1a;
+                --casa-text-secondary: #5c5c5c;
+                --casa-border: #e5e0d8;
+                --casa-warm: #efe9dd;
+            }
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                background: var(--casa-bg);
+                color: var(--casa-text);
+                font-family:
+                    "Outfit",
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    "Helvetica Neue",
+                    sans-serif;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+            .font-display {
+                font-family: "Playfair Display", Georgia, serif;
+            }
+            ::selection {
+                background: var(--casa-primary);
+                color: #fff;
+            }
+            ::-webkit-scrollbar {
+                width: 10px;
+                height: 10px;
+            }
+            ::-webkit-scrollbar-track {
+                background: var(--casa-bg);
+            }
+            ::-webkit-scrollbar-thumb {
+                background: var(--casa-primary);
+                border-radius: 999px;
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(28px);
+                transition:
+                    opacity 0.9s ease,
+                    transform 0.9s ease;
+            }
+            .reveal.is-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            @keyframes floatY {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-8px);
+                }
+            }
+            .float-y {
+                animation: floatY 6s ease-in-out infinite;
+            }
+
+            @keyframes spinSlow {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            .spin-slow {
+                animation: spinSlow 40s linear infinite;
+            }
+
+            @keyframes marquee {
+                from {
+                    transform: translateX(0);
+                }
+                to {
+                    transform: translateX(-50%);
+                }
+            }
+            .marquee-track {
+                animation: marquee 38s linear infinite;
+            }
+
+            .logo-treat {
+                filter: invert(1);
+                mix-blend-mode: multiply;
+            }
+            .logo-treat-light {
+                mix-blend-mode: screen;
+            }
+
+            .hero-overlay {
+                background: linear-gradient(
+                    180deg,
+                    rgba(15, 22, 18, 0.78) 0%,
+                    rgba(15, 22, 18, 0.58) 45%,
+                    rgba(15, 22, 18, 0.5) 100%
+                );
+            }
+            .hero-text {
+                text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+            }
+
+            .grain {
+                position: relative;
+                isolation: isolate;
+            }
+            .grain::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                opacity: 0.05;
+                z-index: 1;
+                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+            }
+
+            .lift {
+                transition:
+                    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+                    box-shadow 0.5s ease;
+            }
+            .lift:hover {
+                transform: translateY(-6px);
+            }
+
+            .link-underline {
+                position: relative;
+            }
+            .link-underline::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -3px;
+                height: 1px;
+                width: 0%;
+                background: currentColor;
+                transition: width 0.35s ease;
+            }
+            .link-underline:hover::after {
+                width: 100%;
+            }
+
+            .star-filled {
+                color: #d4a73c;
+                fill: #d4a73c;
+            }
+
+            .bento-tile {
+                position: relative;
+                overflow: hidden;
+                border-radius: 1.25rem;
+            }
+            .bento-tile img {
+                transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+            }
+            .bento-tile:hover img {
+                transform: scale(1.06);
+            }
+
+            .lightbox-backdrop {
+                background: rgba(10, 14, 12, 0.92);
+                backdrop-filter: blur(8px);
+            }
+
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+
+            @keyframes pulseRing {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+                }
+                70% {
+                    box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+                }
+                100% {
+                    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+                }
+            }
+            .pulse-ring {
+                animation: pulseRing 2.2s infinite;
+            }
+
+            /* Form inputs */
+            .casa-input {
+                width: 100%;
+                height: 3rem;
+                border-radius: 0.75rem;
+                background: rgba(247, 245, 240, 0.5);
+                border: 1px solid var(--casa-border);
+                padding: 0 1rem;
+                font-size: 14px;
+                color: var(--casa-text);
+                transition:
+                    border-color 0.2s,
+                    box-shadow 0.2s;
+            }
+            .casa-input:focus {
+                outline: none;
+                border-color: var(--casa-primary);
+                box-shadow: 0 0 0 3px rgba(46, 77, 60, 0.15);
+            }
+            .casa-input.pl-10 {
+                padding-left: 2.5rem;
+            }
+            .casa-textarea {
+                width: 100%;
+                min-height: 110px;
+                border-radius: 0.75rem;
+                background: rgba(247, 245, 240, 0.5);
+                border: 1px solid var(--casa-border);
+                padding: 0.75rem 1rem;
+                font-size: 14px;
+                color: var(--casa-text);
+                font-family: inherit;
+                resize: vertical;
+            }
+            .casa-textarea:focus {
+                outline: none;
+                border-color: var(--casa-primary);
+                box-shadow: 0 0 0 3px rgba(46, 77, 60, 0.15);
+            }
+            .casa-select {
+                width: 100%;
+                height: 3rem;
+                border-radius: 0.75rem;
+                background: rgba(247, 245, 240, 0.5);
+                border: 1px solid var(--casa-border);
+                padding: 0 2.25rem 0 1rem;
+                font-size: 14px;
+                color: var(--casa-text);
+                appearance: none;
+                -webkit-appearance: none;
+                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235c5c5c' stroke-width='2'><path d='M2 4l4 4 4-4'/></svg>");
+                background-repeat: no-repeat;
+                background-position: right 1rem center;
+            }
+            .casa-select:focus {
+                outline: none;
+                border-color: var(--casa-primary);
+                box-shadow: 0 0 0 3px rgba(46, 77, 60, 0.15);
+            }
+
+            /* Dark inputs (for newsletter) */
+            .casa-input-dark {
+                width: 100%;
+                height: 3rem;
+                border-radius: 0.75rem;
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                padding: 0 1rem;
+                font-size: 14px;
+                color: #fff;
+            }
+            .casa-input-dark::placeholder {
+                color: rgba(255, 255, 255, 0.45);
+            }
+            .casa-input-dark:focus {
+                outline: none;
+                border-color: var(--casa-accent);
+                box-shadow: 0 0 0 3px rgba(199, 122, 99, 0.25);
+            }
+            .casa-input-dark.pl-11 {
+                padding-left: 2.75rem;
+            }
+
+            /* Buttons */
+            .casa-btn-primary {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                background: var(--casa-primary);
+                color: #fff;
+                border-radius: 9999px;
+                padding: 0 1.75rem;
+                height: 3rem;
+                font-size: 15px;
+                font-weight: 500;
+                transition:
+                    background-color 0.2s,
+                    transform 0.2s;
+                cursor: pointer;
+                border: none;
+            }
+            .casa-btn-primary:hover {
+                background: var(--casa-primary-hover);
+            }
+            .casa-btn-accent {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                background: var(--casa-accent);
+                color: #fff;
+                border-radius: 9999px;
+                padding: 0 1.75rem;
+                height: 3rem;
+                font-size: 15px;
+                font-weight: 500;
+                transition: background-color 0.2s;
+                cursor: pointer;
+                border: none;
+            }
+            .casa-btn-accent:hover {
+                background: #b56a55;
+            }
+            .casa-btn-outline {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                background: transparent;
+                color: var(--casa-primary);
+                border-radius: 9999px;
+                border: 1px solid var(--casa-primary);
+                padding: 0 1.75rem;
+                height: 3rem;
+                font-size: 15px;
+                font-weight: 500;
+                transition:
+                    background-color 0.2s,
+                    color 0.2s;
+                cursor: pointer;
+            }
+            .casa-btn-outline:hover {
+                background: var(--casa-primary);
+                color: #fff;
+            }
+
+            /* Toast */
+            #toast-container {
+                position: fixed;
+                top: 1.5rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 100;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                pointer-events: none;
+            }
+            .toast {
+                min-width: 280px;
+                max-width: 480px;
+                padding: 0.85rem 1.25rem;
+                border-radius: 12px;
+                background: #fff;
+                color: var(--casa-text);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                border: 1px solid var(--casa-border);
+                animation:
+                    toastIn 0.35s ease forwards,
+                    toastOut 0.35s ease 3s forwards;
+                pointer-events: auto;
+            }
+            .toast.success {
+                border-left: 4px solid #2e4d3c;
+            }
+            .toast.error {
+                border-left: 4px solid #c0392b;
+            }
+            @keyframes toastIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @keyframes toastOut {
+                to {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+            }
+
+            /* Icon size sane defaults */
+            [data-lucide] {
+                width: 18px;
+                height: 18px;
+                stroke-width: 1.6;
+            }
+
+            /* Stars */
+            .stars-row {
+                display: inline-flex;
+                align-items: center;
+                gap: 2px;
+            }
+
+            /* Section reveal cascading delays helper */
+            .reveal[data-delay="1"] {
+                transition-delay: 0.07s;
+            }
+            .reveal[data-delay="2"] {
+                transition-delay: 0.14s;
+            }
+            .reveal[data-delay="3"] {
+                transition-delay: 0.21s;
+            }
+            .reveal[data-delay="4"] {
+                transition-delay: 0.28s;
+            }
+            .reveal[data-delay="5"] {
+                transition-delay: 0.35s;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- ============ TOAST CONTAINER ============ -->
+        <div id="toast-container"></div>
+
+        <!-- ============ HEADER ============ -->
+        <header
+            id="site-header"
+            class="fixed top-0 inset-x-0 z-50 transition-all duration-500"
+        >
+            <div
+                class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 h-20 flex items-center justify-between"
+            >
+                <a href="#top" class="flex items-center gap-2">
+                    <img
+                        id="brand-logo"
+                        src="assets/casar2.png"
+                        alt="Casa Riverside Logo"
+                        class="hidden h-10 md:h-12 object-contain"
+                    />
+                    <img
+                        id="brand-text"
+                        src="assets/casar.png"
+                        alt="Casa Riverside"
+                        class="h-10 md:h-12 object-contain"
+                    />
+                </a>
+
+                <nav id="desktop-nav" class="hidden lg:flex items-center gap-9">
+                    <a
+                        href="#about"
+                        class="nav-link text-[15px] font-medium tracking-wide link-underline transition-colors"
+                        >Tentang</a
+                    >
+                    <a
+                        href="#menu"
+                        class="nav-link text-[15px] font-medium tracking-wide link-underline transition-colors"
+                        >Menu</a
+                    >
+                    <a
+                        href="#gallery"
+                        class="nav-link text-[15px] font-medium tracking-wide link-underline transition-colors"
+                        >Galeri</a
+                    >
+                    <a
+                        href="#reviews"
+                        class="nav-link text-[15px] font-medium tracking-wide link-underline transition-colors"
+                        >Ulasan</a
+                    >
+                    <a
+                        href="#location"
+                        class="nav-link text-[15px] font-medium tracking-wide link-underline transition-colors"
+                        >Lokasi</a
+                    >
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <button
+                        id="header-book-btn"
+                        type="button"
+                        class="hidden md:inline-flex items-center gap-1 rounded-full px-5 h-11 text-sm font-medium tracking-wide transition-colors text-white bg-[#C77A63] hover:bg-[#b56a55] shadow-lg shadow-black/30"
+                    >
+                        Reservasi
+                        <i data-lucide="arrow-up-right"></i>
+                    </button>
+                    <button
+                        id="mobile-toggle"
+                        type="button"
+                        class="lg:hidden p-2 rounded-full border transition-colors border-white/40 bg-black/35 backdrop-blur-md text-white"
+                    >
+                        <i data-lucide="menu"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile drawer -->
+            <div
+                id="mobile-drawer"
+                class="lg:hidden hidden bg-[#F7F5F0] border-t border-[#E5E0D8] px-6 py-6"
+            >
+                <div class="flex flex-col gap-4">
+                    <a
+                        href="#about"
+                        class="mobile-link text-base text-[#1A1A1A]"
+                        >Tentang</a
+                    >
+                    <a href="#menu" class="mobile-link text-base text-[#1A1A1A]"
+                        >Menu</a
+                    >
+                    <a
+                        href="#gallery"
+                        class="mobile-link text-base text-[#1A1A1A]"
+                        >Galeri</a
+                    >
+                    <a
+                        href="#reviews"
+                        class="mobile-link text-base text-[#1A1A1A]"
+                        >Ulasan</a
+                    >
+                    <a
+                        href="#location"
+                        class="mobile-link text-base text-[#1A1A1A]"
+                        >Lokasi</a
+                    >
+                    <button
+                        id="mobile-book-btn"
+                        type="button"
+                        class="mt-2 casa-btn-primary"
+                    >
+                        Reservasi Sekarang
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============ HERO ============ -->
+        <section
+            id="top"
+            class="relative h-[100svh] min-h-[640px] w-full overflow-hidden"
+        >
+            <img
+                src="https://images.unsplash.com/photo-1546072533-72256bac6a51?crop=entropy&cs=srgb&fm=jpg&w=2000&q=80"
+                alt="Casa Riverside ambience"
+                class="absolute inset-0 w-full h-full object-cover scale-105"
+            />
+            <div class="absolute inset-0 hero-overlay"></div>
+            <div class="absolute inset-0 grain"></div>
+
+            <i
+                data-lucide="leaf"
+                class="absolute -bottom-6 -left-6 text-white/15 spin-slow hidden md:block"
+                style="width: 180px; height: 180px; stroke-width: 0.6"
+            ></i>
+
+            <div
+                class="relative h-full max-w-7xl mx-auto px-6 md:px-10 lg:px-14 flex flex-col justify-end pb-20 md:pb-28"
+            >
+                <div class="reveal max-w-3xl">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 bg-black/35 backdrop-blur-md border border-white/30 rounded-full text-white text-xs tracking-[0.25em] uppercase mb-7"
+                    >
+                        <i
+                            data-lucide="sparkles"
+                            style="width: 14px; height: 14px"
+                            class="text-[#E5C28A]"
+                        ></i>
+                        Brew · Cook · Chill
+                    </div>
+                    <h1
+                        class="hero-text font-display text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl text-white tracking-tight"
+                    >
+                        Tempat
+                        <em class="not-italic font-medium italic">teduh</em> di
+                        pinggir <br class="hidden sm:block" />
+                        Sungai Ciliwung.
+                    </h1>
+                    <p
+                        class="hero-text mt-6 text-white text-base sm:text-lg max-w-xl leading-relaxed"
+                    >
+                        Nongkrong cozy semi-outdoor dengan masakan Nusantara,
+                        Western, dan kopi spesial — ditemani gemericik air dan
+                        rimbunnya pepohonan.
+                    </p>
+                    <div class="mt-9 flex flex-wrap items-center gap-3">
+                        <button
+                            id="hero-book-btn"
+                            type="button"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-[#C77A63] hover:bg-[#b56a55] text-white px-7 h-14 text-[15px] tracking-wide shadow-2xl shadow-black/40 transition-colors"
+                        >
+                            Reservasi Meja
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                        <a
+                            href="#menu"
+                            class="inline-flex items-center rounded-full border border-white/50 bg-white/15 backdrop-blur-md text-white hover:bg-white/25 px-7 h-14 text-[15px] tracking-wide transition-colors"
+                        >
+                            Lihat Menu
+                        </a>
+                    </div>
+
+                    <div
+                        class="mt-12 inline-flex flex-wrap items-center gap-x-7 gap-y-3 px-5 py-4 bg-black/35 backdrop-blur-md border border-white/20 rounded-2xl"
+                    >
+                        <div class="flex items-center gap-2 text-white">
+                            <span class="stars-row" data-stars="5"></span>
+                            <span class="font-semibold text-base">4.9</span>
+                            <span class="text-white/80 text-sm"
+                                >(286 ulasan Google)</span
+                            >
+                        </div>
+                        <div class="hidden sm:block h-5 w-px bg-white/30"></div>
+                        <div
+                            class="hidden sm:flex items-center gap-2 text-sm text-white"
+                        >
+                            <i data-lucide="clock"></i> Selasa – Minggu · 12:00
+                            – 21:00 WIB
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="absolute bottom-6 right-6 md:right-12 text-white/70 text-xs tracking-[0.3em] uppercase rotate-90 origin-bottom-right hidden md:block"
+            >
+                scroll
+            </div>
+        </section>
+
+        <!-- ============ MARQUEE ============ -->
+        <div
+            class="bg-[#2E4D3C] text-[#F7F5F0] py-5 overflow-hidden border-y border-[#1f3a2e]"
+        >
+            <div
+                class="flex w-max marquee-track gap-12 px-6"
+                id="marquee-track"
+            >
+                <!-- filled by JS -->
+            </div>
+        </div>
+
+        <!-- ============ ABOUT ============ -->
+        <section
+            id="about"
+            class="relative py-24 md:py-36 max-w-7xl mx-auto px-6 md:px-10 lg:px-14"
+        >
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+                <div class="lg:col-span-5 reveal">
+                    <div
+                        class="text-[#2E4D3C] text-xs uppercase tracking-[0.3em] font-semibold mb-5"
+                    >
+                        Tentang Kami
+                    </div>
+                    <h2
+                        class="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-[#1A1A1A] tracking-tight"
+                    >
+                        Sebuah pelarian dari
+                        <em class="italic font-medium">rutinitas</em>.
+                    </h2>
+                    <p
+                        class="mt-7 text-[#5C5C5C] text-base md:text-lg leading-relaxed"
+                    >
+                        Casa Riverside Café & Resto menghadirkan pengalaman
+                        kuliner semi-outdoor yang menyatu dengan alam. Berlokasi
+                        tepat di tepi aliran sungai, setiap sudutnya dipadukan
+                        dengan elemen kayu hangat dan rimbunnya tanaman hijau —
+                        pilihan sempurna untuk hangout, keluarga, hingga private
+                        meeting.
+                    </p>
+                    <p class="mt-4 text-[#5C5C5C] leading-relaxed">
+                        Nikmati masakan Nusantara, menu Western, kopi spesial,
+                        dan aneka minuman segar — ditemani suara gemericik air
+                        yang menenangkan.
+                    </p>
+
+                    <div class="mt-10 grid grid-cols-3 gap-5 max-w-md">
+                        <div class="border-l-2 border-[#C77A63] pl-4">
+                            <div
+                                class="font-display text-3xl md:text-4xl text-[#1A1A1A]"
+                            >
+                                4.9
+                            </div>
+                            <div
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C] mt-1"
+                            >
+                                Rating
+                            </div>
+                        </div>
+                        <div class="border-l-2 border-[#C77A63] pl-4">
+                            <div
+                                class="font-display text-3xl md:text-4xl text-[#1A1A1A]"
+                            >
+                                286+
+                            </div>
+                            <div
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C] mt-1"
+                            >
+                                Ulasan
+                            </div>
+                        </div>
+                        <div class="border-l-2 border-[#C77A63] pl-4">
+                            <div
+                                class="font-display text-3xl md:text-4xl text-[#1A1A1A]"
+                            >
+                                1.5–4h
+                            </div>
+                            <div
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C] mt-1"
+                            >
+                                Avg stay
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 relative reveal">
+                    <div
+                        class="relative h-[420px] md:h-[540px] rounded-[24px] overflow-hidden"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1758794858369-53856b6fd023?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85"
+                            alt="Casa Riverside terrace"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div
+                        class="absolute -bottom-10 -left-6 md:-left-12 w-44 h-56 md:w-60 md:h-72 rounded-[20px] overflow-hidden border-[6px] border-[#F7F5F0] shadow-2xl float-y hidden sm:block"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1514053026555-49ce8886ae41?crop=entropy&cs=srgb&fm=jpg&w=900&q=85"
+                            alt="Wood interior detail"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div
+                        class="absolute -top-5 right-4 md:right-10 bg-white border border-[#E5E0D8] rounded-2xl px-5 py-4 shadow-xl flex items-center gap-3"
+                    >
+                        <div
+                            class="w-10 h-10 rounded-full bg-[#2E4D3C] text-white flex items-center justify-center"
+                        >
+                            <i data-lucide="heart"></i>
+                        </div>
+                        <div>
+                            <div
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C]"
+                            >
+                                Loved by
+                            </div>
+                            <div class="font-display text-xl">Bogor Locals</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-24 md:mt-32 reveal">
+                <div class="text-center">
+                    <div
+                        class="text-[#2E4D3C] text-xs uppercase tracking-[0.3em] font-semibold mb-4"
+                    >
+                        Fasilitas
+                    </div>
+                    <h3
+                        class="font-display text-3xl md:text-4xl tracking-tight"
+                    >
+                        Semua yang kamu butuhkan, sudah disiapkan.
+                    </h3>
+                </div>
+                <div
+                    id="facilities-grid"
+                    class="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4"
+                >
+                    <!-- injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ MENU ============ -->
+        <section
+            id="menu"
+            class="relative py-24 md:py-36 bg-[#efe9dd]/60 grain"
+        >
+            <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 relative z-10">
+                <div
+                    class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-20"
+                >
+                    <div class="reveal max-w-2xl">
+                        <div
+                            class="text-[#2E4D3C] text-xs uppercase tracking-[0.3em] font-semibold mb-4"
+                        >
+                            Menu Pilihan
+                        </div>
+                        <h2
+                            class="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight"
+                        >
+                            Dari hidangan Nusantara hingga
+                            <em class="italic font-medium">kopi spesial</em>.
+                        </h2>
+                    </div>
+                    <div class="reveal flex items-center gap-3 text-[#5C5C5C]">
+                        <span class="text-sm">Rp 25.000 – 50.000 / orang</span>
+                    </div>
+                </div>
+
+                <div
+                    id="menu-grid"
+                    class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+                >
+                    <!-- injected by JS -->
+                </div>
+
+                <div class="mt-12 text-center reveal">
+                    <a
+                        href="https://online.fliphtml5.com"
+                        target="_blank"
+                        rel="noreferrer"
+                        class="inline-flex items-center gap-2 text-[#2E4D3C] font-medium link-underline"
+                    >
+                        Lihat menu lengkap <i data-lucide="arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GALLERY ============ -->
+        <section
+            id="gallery"
+            class="py-24 md:py-36 max-w-7xl mx-auto px-6 md:px-10 lg:px-14"
+        >
+            <div
+                class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
+            >
+                <div class="reveal max-w-xl">
+                    <div
+                        class="text-[#2E4D3C] text-xs uppercase tracking-[0.3em] font-semibold mb-4"
+                    >
+                        Galeri
+                    </div>
+                    <h2
+                        class="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight"
+                    >
+                        Setiap sudut, sebuah
+                        <em class="italic font-medium">momen</em>.
+                    </h2>
+                </div>
+                <a
+                    href="https://www.instagram.com/casariverside.bgr/"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="inline-flex items-center gap-2 text-[#2E4D3C] link-underline reveal"
+                >
+                    Lihat lebih banyak di Instagram
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+            <div
+                id="gallery-grid"
+                class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
+            >
+                <!-- injected by JS -->
+            </div>
+        </section>
+
+        <!-- ============ REVIEWS ============ -->
+        <section
+            id="reviews"
+            class="py-24 md:py-36 bg-[#2E4D3C] text-white relative overflow-hidden"
+        >
+            <div class="absolute inset-0 grain opacity-30"></div>
+            <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 relative">
+                <div
+                    class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 reveal"
+                >
+                    <div>
+                        <div
+                            class="text-[#C77A63] text-xs uppercase tracking-[0.3em] font-semibold mb-4"
+                        >
+                            Ulasan Tamu
+                        </div>
+                        <h2
+                            class="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight"
+                        >
+                            4.9 dari
+                            <em class="italic font-medium">286 tamu</em>.
+                        </h2>
+                        <div class="mt-4 flex items-center gap-3">
+                            <span
+                                class="stars-row"
+                                data-stars="5"
+                                data-size="20"
+                            ></span>
+                            <span class="text-white/75 text-sm"
+                                >via Google Reviews</span
+                            >
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center gap-3">
+                        <button
+                            id="reviews-prev"
+                            type="button"
+                            aria-label="prev"
+                            class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white/10 transition"
+                        >
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <button
+                            id="reviews-next"
+                            type="button"
+                            aria-label="next"
+                            class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center hover:bg-white/10 transition"
+                        >
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div
+                    id="reviews-track"
+                    class="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide"
+                >
+                    <!-- injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ BOOKING ============ -->
+        <section
+            id="booking"
+            class="py-24 md:py-36 max-w-7xl mx-auto px-6 md:px-10 lg:px-14"
+        >
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5 reveal">
+                    <div
+                        class="text-[#2E4D3C] text-xs uppercase tracking-[0.3em] font-semibold mb-4"
+                    >
+                        Reservasi
+                    </div>
+                    <h2
+                        class="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight"
+                    >
+                        Pesan meja, <br /><em class="italic font-medium"
+                            >via WhatsApp.</em
+                        >
+                    </h2>
+                    <p class="mt-6 text-[#5C5C5C] leading-relaxed">
+                        Isi formulir berikut — kami akan mengarahkan Anda
+                        langsung ke chat WhatsApp dengan detail reservasi yang
+                        sudah otomatis terisi. Cepat, mudah, tanpa registrasi.
+                    </p>
+                    <div class="mt-8 space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <i
+                                data-lucide="clock"
+                                class="text-[#2E4D3C] mt-0.5"
+                            ></i>
+                            <div>
+                                <div class="font-medium">
+                                    Selasa – Minggu · 12:00 – 21:00 WIB
+                                </div>
+                                <div class="text-[#5C5C5C]">Senin libur</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i
+                                data-lucide="phone"
+                                class="text-[#2E4D3C] mt-0.5"
+                            ></i>
+                            <div>
+                                <div class="font-medium">0822-6181-4375</div>
+                                <div class="text-[#5C5C5C]">
+                                    Telepon / WhatsApp
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i
+                                data-lucide="map-pin"
+                                class="text-[#2E4D3C] mt-0.5"
+                            ></i>
+                            <div class="text-[#5C5C5C]">
+                                Perum Puspa Raya Blok DP 4, Gg. Cempaka 3,
+                                Bojong Baru, Kec. Bojonggede, Kab. Bogor, Jawa
+                                Barat 16920
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form
+                    id="booking-form"
+                    class="lg:col-span-7 bg-white border border-[#E5E0D8] rounded-3xl p-6 md:p-10 reveal"
+                >
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div class="sm:col-span-2">
+                            <label
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C]"
+                                >Nama Lengkap</label
+                            >
+                            <input
+                                id="bk-name"
+                                name="name"
+                                type="text"
+                                required
+                                placeholder="Nama Anda"
+                                class="casa-input mt-2"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C]"
+                                >Tanggal</label
+                            >
+                            <div class="relative mt-2">
+                                <i
+                                    data-lucide="calendar"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 text-[#5C5C5C] pointer-events-none"
+                                ></i>
+                                <input
+                                    id="bk-date"
+                                    name="date"
+                                    type="date"
+                                    class="casa-input pl-10"
+                                />
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C]"
+                                >Jam</label
+                            >
+                            <div class="relative mt-2">
+                                <i
+                                    data-lucide="clock"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 text-[#5C5C5C] pointer-events-none"
+                                ></i>
+                                <input
+                                    id="bk-time"
+                                    name="time"
+                                    type="time"
+                                    value="18:00"
+                                    class="casa-input pl-10"
+                                />
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C]"
+                                >Jumlah Tamu</label
+                            >
+                            <div class="relative mt-2">
+                                <i
+                                    data-lucide="users"
+                                    class="absolute left-3 top-1/2 -translate-y-1/2 text-[#5C5C5C] pointer-events-none"
+                                ></i>
+                                <input
+                                    id="bk-guests"
+                                    name="guests"
+                                    type="number"
+                                    min="1"
+                                    max="50"
+                                    value="2"
+                                    class="casa-input pl-10"
+                                />
+                            </div>
+                        </div>
+                        <div>
+                            <label
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C]"
+                                >Jenis Acara</label
+                            >
+                            <select
+                                id="bk-event"
+                                name="eventType"
+                                class="casa-select mt-2"
+                            >
+                                <option>Makan Biasa</option>
+                                <option>Ulang Tahun</option>
+                                <option>Family Gathering</option>
+                                <option>Private Meeting</option>
+                                <option>Buka Bersama</option>
+                                <option>Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label
+                                class="text-xs uppercase tracking-wider text-[#5C5C5C]"
+                                >Catatan (opsional)</label
+                            >
+                            <textarea
+                                id="bk-notes"
+                                name="notes"
+                                placeholder="Permintaan khusus, alergi, request meja outdoor, dll."
+                                class="casa-textarea mt-2"
+                            ></textarea>
+                        </div>
+                    </div>
+                    <div
+                        class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                    >
+                        <p class="text-xs text-[#5C5C5C] max-w-sm">
+                            Setelah mengirim, Anda akan diarahkan ke WhatsApp
+                            untuk konfirmasi final dengan tim kami.
+                        </p>
+                        <button type="submit" class="casa-btn-primary">
+                            Kirim ke WhatsApp
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============ LOCATION ============ -->
+        <section id="location" class="py-24 md:py-36 bg-[#efe9dd]/60">
+            <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14">
+                <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+                    <div class="lg:col-span-5 reveal flex flex-col">
+                        <div
+                            class="text-[#2E4D3C] text-xs uppercase tracking-[0.3em] font-semibold mb-4"
+                        >
+                            Kunjungi Kami
+                        </div>
+                        <h2
+                            class="font-display text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight"
+                        >
+                            Temukan kami di
+                            <em class="italic font-medium">Bojonggede</em>.
+                        </h2>
+                        <p class="mt-6 text-[#5C5C5C] leading-relaxed">
+                            Akses mudah, parkiran luas, tepat di tepian sungai.
+                            Cocok sebagai persinggahan dari hiruk-pikuk kota.
+                        </p>
+
+                        <div class="mt-10 space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-11 h-11 rounded-full bg-white border border-[#E5E0D8] flex items-center justify-center shrink-0"
+                                >
+                                    <i
+                                        data-lucide="map-pin"
+                                        class="text-[#2E4D3C]"
+                                    ></i>
+                                </div>
+                                <div>
+                                    <div
+                                        class="text-xs uppercase tracking-wider text-[#5C5C5C] mb-1"
+                                    >
+                                        Alamat
+                                    </div>
+                                    <div class="text-[#1A1A1A] leading-relaxed">
+                                        Perum Puspa Raya Blok DP 4, Gg. Cempaka
+                                        3, Bojong Baru, Kec. Bojonggede, Kab.
+                                        Bogor, Jawa Barat 16920
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-11 h-11 rounded-full bg-white border border-[#E5E0D8] flex items-center justify-center shrink-0"
+                                >
+                                    <i
+                                        data-lucide="clock"
+                                        class="text-[#2E4D3C]"
+                                    ></i>
+                                </div>
+                                <div>
+                                    <div
+                                        class="text-xs uppercase tracking-wider text-[#5C5C5C] mb-1"
+                                    >
+                                        Jam Operasional
+                                    </div>
+                                    <div class="text-[#1A1A1A]">
+                                        Selasa – Minggu · 12:00 – 21:00 WIB
+                                    </div>
+                                    <div class="text-[#5C5C5C] text-sm">
+                                        Senin libur
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-11 h-11 rounded-full bg-white border border-[#E5E0D8] flex items-center justify-center shrink-0"
+                                >
+                                    <i
+                                        data-lucide="phone"
+                                        class="text-[#2E4D3C]"
+                                    ></i>
+                                </div>
+                                <div>
+                                    <div
+                                        class="text-xs uppercase tracking-wider text-[#5C5C5C] mb-1"
+                                    >
+                                        Kontak
+                                    </div>
+                                    <a
+                                        href="tel:0822-6181-4375"
+                                        class="text-[#1A1A1A] link-underline"
+                                        >0822-6181-4375</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 flex flex-wrap gap-3">
+                            <a
+                                href="https://wa.me/6282261814375"
+                                target="_blank"
+                                rel="noreferrer"
+                                class="casa-btn-primary"
+                            >
+                                <img src="assets/whatsapp.svg" alt="WhatsApp" style="width:18px;height:18px;display:inline;vertical-align:middle;filter:brightness(0) invert(1);"> Chat
+                                WhatsApp
+                            </a>
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Casa+Riverside+Bojonggede"
+                                target="_blank"
+                                rel="noreferrer"
+                                class="casa-btn-outline"
+                            >
+                                <i data-lucide="map-pin"></i> Petunjuk Arah
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 reveal">
+                        <div
+                            class="rounded-[24px] overflow-hidden border border-[#E5E0D8] bg-white h-[420px] md:h-full min-h-[520px]"
+                        >
+                            <iframe
+                                title="Casa Riverside Location"
+                                src="https://www.google.com/maps?q=Casa+Riverside+Cafe+Bojonggede&output=embed"
+                                width="100%"
+                                height="100%"
+                                style="border: 0; min-height: 520px"
+                                allowfullscreen
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ NEWSLETTER ============ -->
+        <section
+            id="newsletter"
+            class="py-20 md:py-28 max-w-7xl mx-auto px-6 md:px-10 lg:px-14"
+        >
+            <div
+                class="relative overflow-hidden rounded-[28px] bg-[#1A1A1A] text-white p-8 md:p-16 grain reveal"
+            >
+                <div
+                    class="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-[#C77A63]/25 blur-3xl"
+                ></div>
+                <div
+                    class="absolute -bottom-24 -left-10 w-72 h-72 rounded-full bg-[#2E4D3C]/40 blur-3xl"
+                ></div>
+                <i
+                    data-lucide="leaf"
+                    class="absolute -right-10 -bottom-10 text-white/10 spin-slow hidden md:block"
+                    style="width: 220px; height: 220px; stroke-width: 0.6"
+                ></i>
+
+                <div class="relative grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6">
+                        <div
+                            class="text-[#C77A63] text-xs uppercase tracking-[0.3em] font-semibold mb-4"
+                        >
+                            Promo & Event
+                        </div>
+                        <h2
+                            class="font-display text-3xl md:text-4xl lg:text-5xl leading-[1.05] tracking-tight"
+                        >
+                            Dapatkan promo, menu baru, & event
+                            <em class="italic font-medium">terbaru</em> kami.
+                        </h2>
+                        <p class="mt-5 text-white/70 max-w-xl">
+                            Tinggalkan email atau nomor WhatsApp Anda — tim
+                            marketing Casa Riverside akan mencatat dan mengirim
+                            info promo langsung ke Anda.
+                        </p>
+                        <div
+                            class="mt-5 inline-flex items-center gap-2 text-xs text-white/55"
+                        >
+                            <img src="assets/whatsapp.svg" alt="WhatsApp" style="width:14px;height:14px;display:inline;vertical-align:middle;filter:brightness(0) invert(1);">
+                            Form ini akan mengarahkan Anda ke WhatsApp kami.
+                        </div>
+                    </div>
+                    <form
+                        id="newsletter-form"
+                        class="lg:col-span-6 flex flex-col gap-3 bg-white/5 border border-white/10 rounded-2xl p-5 backdrop-blur-md"
+                    >
+                        <div>
+                            <label
+                                class="text-[10px] uppercase tracking-[0.2em] text-white/70"
+                                >Nama (opsional)</label
+                            >
+                            <input
+                                id="nl-name"
+                                type="text"
+                                placeholder="Nama Anda"
+                                class="casa-input-dark mt-2"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                class="text-[10px] uppercase tracking-[0.2em] text-white/70"
+                                >Email atau No. WhatsApp</label
+                            >
+                            <div class="relative mt-2">
+                                <i
+                                    data-lucide="mail"
+                                    class="absolute left-4 top-1/2 -translate-y-1/2 text-white/55"
+                                    style="width: 16px; height: 16px"
+                                ></i>
+                                <input
+                                    id="nl-contact"
+                                    type="text"
+                                    required
+                                    placeholder="email@anda.com  atau  0812xxxxxxxx"
+                                    class="casa-input-dark pl-11"
+                                />
+                            </div>
+                        </div>
+                        <button type="submit" class="casa-btn-accent h-12 mt-1">
+                            Kirim ke WhatsApp
+                            <i
+                                data-lucide="send"
+                                style="width: 15px; height: 15px"
+                            ></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="bg-[#1A1A1A] text-white pt-20 pb-10">
+            <div class="max-w-7xl mx-auto px-6 md:px-10 lg:px-14">
+                <div
+                    class="grid md:grid-cols-12 gap-10 pb-14 border-b border-white/10"
+                >
+                    <div class="md:col-span-5">
+                        <img
+                            src="https://customer-assets.emergentagent.com/job_cozy-cafe-landing-5/artifacts/57upoemz_image.png"
+                            alt="Casa Riverside"
+                            class="h-14 object-contain"
+                        />
+                        <p class="mt-6 text-white/65 leading-relaxed max-w-md">
+                            Brew, Cook & Chill. Tempat bersantai semi-outdoor
+                            dengan view sungai Ciliwung — nikmati Nusantara,
+                            Western, dan kopi spesial dalam suasana cozy modern.
+                        </p>
+                    </div>
+                    <div class="md:col-span-3">
+                        <div
+                            class="text-xs uppercase tracking-[0.25em] text-[#C77A63] mb-5"
+                        >
+                            Jelajahi
+                        </div>
+                        <ul class="space-y-3 text-white/80">
+                            <li>
+                                <a href="#about" class="link-underline"
+                                    >Tentang</a
+                                >
+                            </li>
+                            <li>
+                                <a href="#menu" class="link-underline">Menu</a>
+                            </li>
+                            <li>
+                                <a href="#gallery" class="link-underline"
+                                    >Galeri</a
+                                >
+                            </li>
+                            <li>
+                                <a href="#reviews" class="link-underline"
+                                    >Ulasan</a
+                                >
+                            </li>
+                            <li>
+                                <a href="#booking" class="link-underline"
+                                    >Reservasi</a
+                                >
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:col-span-4">
+                        <div
+                            class="text-xs uppercase tracking-[0.25em] text-[#C77A63] mb-5"
+                        >
+                            Hubungi
+                        </div>
+                        <div
+                            class="text-white/80 space-y-3 text-sm leading-relaxed"
+                        >
+                            <div>
+                                Perum Puspa Raya Blok DP 4, Gg. Cempaka 3,
+                                Bojong Baru, Kec. Bojonggede, Kab. Bogor, Jawa
+                                Barat 16920
+                            </div>
+                            <div>Selasa – Minggu · 12:00 – 21:00 WIB</div>
+                            <div>0822-6181-4375</div>
+                        </div>
+                        <div class="mt-7 flex items-center gap-3">
+                            <a
+                                href="https://www.instagram.com/casariverside.bgr/"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="Instagram"
+                                class="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-105 transition"
+                            >
+                                <img
+                                    src="assets/instagram.svg"
+                                    alt="Instagram"
+                                    class="w-5 h-5 object-contain"
+                                />
+                            </a>
+                            <a
+                                href="https://wa.me/6282261814375"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="WhatsApp"
+                                class="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-105 transition"
+                            >
+                                <img
+                                    src="assets/whatsapp.svg"
+                                    alt="WhatsApp"
+                                    class="w-5 h-5 object-contain"
+                                />
+                            </a>
+                            <a
+                                href="https://www.tiktok.com/@casariverside.bgr"
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label="TikTok"
+                                class="w-11 h-11 rounded-full bg-white flex items-center justify-center hover:scale-105 transition"
+                            >
+                                <img
+                                    src="assets/tiktok.svg"
+                                    alt="TikTok"
+                                    class="w-5 h-5 object-contain"
+                                />
+                            </a>
+                        </div>
+                        <div class="mt-4 text-white/55 text-xs">
+                            @casariverside.bgr
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="pt-8 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/45"
+                >
+                    <div>
+                        © <span id="copyright-year"></span> Casa Riverside Café
+                        & Resto. All rights reserved.
+                    </div>
+                    <div class="font-display italic">
+                        Brew, Cook & Chill — Bogor
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ============ FLOATING WHATSAPP ============ -->
+        <a
+            href="https://wa.me/6282261814375?text=Halo%20Casa%20Riverside%2C%20saya%20ingin%20bertanya..."
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Chat WhatsApp"
+            class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-2xl pulse-ring hover:scale-110 transition"
+        >
+            <img
+                src="assets/whatsapp.svg"
+                alt="WhatsApp"
+                class="w-7 h-7 object-contain"
+            />
+        </a>
+
+        <!-- ============ LIGHTBOX ============ -->
+        <div
+            id="lightbox"
+            class="hidden fixed inset-0 z-[80] lightbox-backdrop items-center justify-center p-4 md:p-12"
+        >
+            <button
+                id="lb-close"
+                type="button"
+                aria-label="Tutup"
+                class="absolute top-4 right-4 md:top-6 md:right-6 w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 flex items-center justify-center text-white"
+            >
+                <i data-lucide="x"></i>
+            </button>
+            <button
+                id="lb-prev"
+                type="button"
+                aria-label="Sebelumnya"
+                class="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 flex items-center justify-center text-white"
+            >
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <button
+                id="lb-next"
+                type="button"
+                aria-label="Berikutnya"
+                class="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 flex items-center justify-center text-white"
+            >
+                <i data-lucide="chevron-right"></i>
+            </button>
+            <figure
+                class="max-w-[1200px] w-full max-h-[88vh] flex flex-col items-center"
+                id="lb-figure"
+            >
+                <img
+                    id="lb-image"
+                    src=""
+                    alt=""
+                    class="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"
+                />
+                <figcaption
+                    class="mt-4 text-white/85 text-sm tracking-wide flex items-center gap-3"
+                >
+                    <span class="font-display italic" id="lb-caption"></span>
+                    <span class="text-white/40">·</span>
+                    <span class="text-white/60" id="lb-counter"></span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <!-- ============ DATA + SCRIPTS ============ -->
+        <script>
+            /* ---------- DATA ---------- */
+            const BRAND = {
+                phoneIntl: "6282261814375",
+                instagram: "https://www.instagram.com/casariverside.bgr/",
+            };
+            const MARQUEE = [
+                "Riverside View",
+                "Nusantara · Western · Coffee",
+                "Family Friendly",
+                "Tempat Cozy",
+                "Open Tue – Sun",
+                "Free Wi-Fi & Musholla",
+            ];
+            const FACILITIES = [
+                { icon: "parking-circle", label: "Parkiran Luas" },
+                { icon: "wifi", label: "Free Wi-Fi" },
+                { icon: "building-2", label: "Musholla" },
+                { icon: "wind", label: "Semi-Outdoor" },
+                { icon: "users", label: "Family Friendly" },
+                { icon: "leaf", label: "Riverside View" },
+            ];
+            const MENU_CATEGORIES = [
+                {
+                    icon: "soup",
+                    title: "Nusantara",
+                    tag: "Best seller",
+                    desc: "Cita rasa otentik Indonesia, dimasak harian dari resep keluarga.",
+                    items: [
+                        "Nasi Goreng Kampung",
+                        "Mie Tek-Tek",
+                        "Ayam Geprek Sambal Matah",
+                    ],
+                    img: "https://images.unsplash.com/photo-1600015835779-c6b36ddeac1f?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
+                },
+                {
+                    icon: "utensils",
+                    title: "Western",
+                    tag: "Comfort",
+                    desc: "Klasik comfort food — pasta, burger, dan sandwich.",
+                    items: [
+                        "Truffle Carbonara",
+                        "Riverside Beef Burger",
+                        "Chicken Pesto Sandwich",
+                    ],
+                    img: "https://images.unsplash.com/photo-1526619971180-973e2a5045fb?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
+                },
+                {
+                    icon: "coffee",
+                    title: "Specialty Coffee",
+                    tag: "House blend",
+                    desc: "Biji single-origin Indonesia, di-brew oleh barista kami.",
+                    items: [
+                        "Es Kopi Susu Casa",
+                        "Cappuccino",
+                        "V60 Manual Brew",
+                    ],
+                    img: "https://images.unsplash.com/photo-1539755530862-00f623c00f52?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
+                },
+                {
+                    icon: "glass-water",
+                    title: "Fresh Drinks",
+                    tag: "Signature",
+                    desc: "Mocktail buah segar dan teh house-made yang menyegarkan.",
+                    items: [
+                        "Ciliwung Lemonade",
+                        "Lychee Mint Cooler",
+                        "Thai Tea",
+                    ],
+                    img: "https://images.unsplash.com/photo-1655115287929-824eeccd08a7?crop=entropy&cs=srgb&fm=jpg&w=1200&q=85",
+                },
+            ];
+            const GALLERY = [
+                {
+                    src: "https://images.unsplash.com/photo-1579341560277-4dfaddaf6e98?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Cozy indoor seating with wood elements",
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1610384907872-f3aa1c093e47?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Outdoor terrace with plants",
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1481833761820-0509d3217039?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Riverside cafe view",
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Coffee close-up",
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1543007630-9710e4a00a20?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Plated food",
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1559496417-e7f25cb247f3?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Hanging plants and warm light",
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Latte art coffee",
+                },
+                {
+                    src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?crop=entropy&cs=srgb&fm=jpg&w=1400&q=85",
+                    alt: "Cafe table setting",
+                },
+            ];
+            const REVIEWS = [
+                {
+                    name: "Nurina Amalia",
+                    meta: "Local Guide · 22 ulasan",
+                    date: "2 bulan lalu",
+                    stars: 5,
+                    text: "Asli ownernya super baik dan ramah, semua ramah, pelayanan best, rasa makanan mantep, dan yang bikin kaget harga murah tapi pakai telur omega. Best banget!",
+                },
+                {
+                    name: "Rakay Nusantara",
+                    meta: "5 ulasan",
+                    date: "4 bulan lalu",
+                    stars: 5,
+                    text: "Makanan enak, pelayanan cepat, tempat bersih, parkiran luas, akses mudah. Suara sungai bikin teduh pikiran. Rekomendasi sekali.",
+                },
+                {
+                    name: "Nevy Rizkiana",
+                    meta: "6 ulasan",
+                    date: "4 bulan lalu",
+                    stars: 5,
+                    text: "Tempatnya enak, pinggir sungai. Makanannya enak, harga standar. Pelayanannya ramah banget.",
+                },
+                {
+                    name: "Fahri",
+                    meta: "Kuliner Bogor",
+                    date: "Februari 2026",
+                    stars: 5,
+                    text: "Tempat nongkrong view sungai yang baru di Cibinong. Vibe outdoor semi-indoor-nya juara, cocok buat hangout sore sampai malam.",
+                },
+                {
+                    name: "Wardah Beauty Bogor",
+                    meta: "Community",
+                    date: "Baru-baru ini",
+                    stars: 5,
+                    text: "Sabtu pagi yoga di Casa Riverside — udaranya segar, suara aliran sungai bikin tenang. Tempatnya luas dan estetik.",
+                },
+            ];
+
+            /* ---------- HELPERS ---------- */
+            function showToast(message, type = "success") {
+                const c = document.getElementById("toast-container");
+                const el = document.createElement("div");
+                el.className = `toast ${type}`;
+                const icon =
+                    type === "success" ? "check-circle" : "alert-circle";
+                el.innerHTML = `<i data-lucide="${icon}" style="width:18px;height:18px;color:${type === "success" ? "#2E4D3C" : "#c0392b"};"></i><span>${message}</span>`;
+                c.appendChild(el);
+                if (window.lucide) window.lucide.createIcons();
+                setTimeout(() => el.remove(), 3500);
+            }
+            function starsRowHTML(count = 5, size = 16) {
+                let out = "";
+                for (let i = 0; i < 5; i++) {
+                    out += `<i data-lucide="star" style="width:${size}px;height:${size}px;${i < count ? "color:#d4a73c;fill:#d4a73c;" : "color:#cccccc;"}stroke-width:1.5;"></i>`;
+                }
+                return out;
+            }
+
+            /* ---------- INJECT MARQUEE ---------- */
+            (function () {
+                const track = document.getElementById("marquee-track");
+                const items = [...MARQUEE, ...MARQUEE];
+                track.innerHTML = items
+                    .map(
+                        t => `
+                <div class="flex items-center gap-12 shrink-0">
+                    <span class="font-display italic text-2xl md:text-3xl tracking-tight">${t}</span>
+                    <i data-lucide="leaf" class="text-[#C77A63]" style="width:18px;height:18px;"></i>
+                </div>`
+                    )
+                    .join("");
+            })();
+
+            /* ---------- INJECT FACILITIES ---------- */
+            (function () {
+                const grid = document.getElementById("facilities-grid");
+                grid.innerHTML = FACILITIES.map(
+                    f => `
+                <div class="bg-white border border-[#E5E0D8] rounded-2xl px-5 py-6 flex flex-col items-center text-center gap-3 lift hover:border-[#2E4D3C]/30">
+                    <i data-lucide="${f.icon}" style="width:28px;height:28px;color:#2E4D3C;stroke-width:1.4;"></i>
+                    <div class="text-sm font-medium text-[#1A1A1A]">${f.label}</div>
+                </div>`
+                ).join("");
+            })();
+
+            /* ---------- INJECT MENU ---------- */
+            (function () {
+                const grid = document.getElementById("menu-grid");
+                grid.innerHTML = MENU_CATEGORIES.map(
+                    (cat, i) => `
+                <article class="bento-tile bg-white border border-[#E5E0D8] lift reveal flex flex-col" data-delay="${i + 1}">
+                    <div class="relative w-full h-56 overflow-hidden shrink-0">
+                        <img src="${cat.img}" alt="${cat.title}" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] tracking-[0.18em] uppercase font-semibold text-[#2E4D3C]">${cat.tag}</div>
+                        <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                            <div class="flex items-center gap-2 text-white">
+                                <i data-lucide="${cat.icon}" style="stroke-width:1.5;"></i>
+                                <span class="font-display text-2xl md:text-[26px]">${cat.title}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <p class="text-[#5C5C5C] text-sm leading-relaxed" style="min-height:44px;">${cat.desc}</p>
+                        <ul class="mt-4 space-y-2">
+                            ${cat.items
+                                .map(
+                                    it => `
+                                <li class="flex items-center gap-2 text-sm text-[#1A1A1A]">
+                                    <i data-lucide="chevron-right" class="text-[#C77A63] shrink-0" style="width:14px;height:14px;"></i>${it}
+                                </li>`
+                                )
+                                .join("")}
+                        </ul>
+                    </div>
+                </article>`
+                ).join("");
+            })();
+
+            /* ---------- INJECT GALLERY ---------- */
+            (function () {
+                const grid = document.getElementById("gallery-grid");
+                grid.innerHTML = GALLERY.map(
+                    (g, idx) => `
+                <button type="button" data-gallery-idx="${idx}"
+                    class="bento-tile lift reveal cursor-pointer relative group"
+                    style="aspect-ratio:1/1;" aria-label="Buka foto: ${g.alt}">
+                    <img src="${g.src}" alt="${g.alt}" class="w-full h-full object-cover" />
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition flex items-center justify-center">
+                        <div class="opacity-0 group-hover:opacity-100 transition w-11 h-11 rounded-full bg-white/95 flex items-center justify-center">
+                            <i data-lucide="arrow-up-right" class="text-[#2E4D3C]"></i>
+                        </div>
+                    </div>
+                </button>`
+                ).join("");
+                grid.querySelectorAll("[data-gallery-idx]").forEach(btn => {
+                    btn.addEventListener("click", () =>
+                        openLightbox(parseInt(btn.dataset.galleryIdx, 10))
+                    );
+                });
+            })();
+
+            /* ---------- INJECT REVIEWS ---------- */
+            (function () {
+                const track = document.getElementById("reviews-track");
+                track.innerHTML = REVIEWS.map(
+                    r => `
+                <article class="reveal snap-start shrink-0 w-[320px] md:w-[380px] bg-[#F7F5F0] text-[#1A1A1A] rounded-3xl p-7 border border-[#E5E0D8] flex flex-col gap-5">
+                    <i data-lucide="quote" class="text-[#C77A63]" style="width:28px;height:28px;"></i>
+                    <p class="font-display italic text-lg leading-snug">&ldquo;${r.text}&rdquo;</p>
+                    <div class="mt-auto">
+                        <span class="stars-row">${starsRowHTML(r.stars, 16)}</span>
+                        <div class="mt-3 flex items-center justify-between">
+                            <div>
+                                <div class="font-semibold">${r.name}</div>
+                                <div class="text-xs text-[#5C5C5C]">${r.meta}</div>
+                            </div>
+                            <div class="text-xs text-[#5C5C5C]">${r.date}</div>
+                        </div>
+                    </div>
+                </article>`
+                ).join("");
+            })();
+
+            /* ---------- INJECT INLINE STAR ROWS ---------- */
+            document.querySelectorAll(".stars-row[data-stars]").forEach(el => {
+                const count = parseInt(el.dataset.stars || "5", 10);
+                const size = parseInt(el.dataset.size || "16", 10);
+                el.innerHTML = starsRowHTML(count, size);
+            });
+
+            /* ---------- LUCIDE ICONS (initial) ---------- */
+            if (window.lucide) window.lucide.createIcons();
+
+            /* ---------- HEADER SCROLL STATES ---------- */
+            const header = document.getElementById("site-header");
+            const brandLogo = document.getElementById("brand-logo");
+            const brandText = document.getElementById("brand-text");
+            const navLinks = document.querySelectorAll(".nav-link");
+            const bookBtn = document.getElementById("header-book-btn");
+            const mobileToggle = document.getElementById("mobile-toggle");
+            function applyHeaderState() {
+                const scrolled = window.scrollY > 24;
+                // header bg
+                header.className = `fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+                    scrolled
+                        ? "backdrop-blur-xl bg-[#f7f5f0]/90 border-b border-[#E5E0D8] shadow-sm"
+                        : "bg-gradient-to-b from-black/55 to-transparent border-b border-transparent"
+                }`;
+                // brand: text on top, image when scrolled
+                if (scrolled) {
+                    brandLogo.classList.remove("hidden");
+                    brandText.classList.add("hidden");
+                } else {
+                    brandLogo.classList.add("hidden");
+                    brandText.classList.remove("hidden");
+                }
+                // nav links
+                navLinks.forEach(l => {
+                    l.className = `nav-link text-[15px] font-medium tracking-wide link-underline transition-colors ${
+                        scrolled
+                            ? "text-[#1A1A1A] hover:text-[#2E4D3C]"
+                            : "text-white hover:text-[#E5C28A]"
+                    }`;
+                    if (!scrolled)
+                        l.style.filter =
+                            "drop-shadow(0 1px 8px rgba(0,0,0,0.5))";
+                    else l.style.filter = "";
+                });
+                // book button
+                bookBtn.className = `hidden md:inline-flex items-center gap-1 rounded-full px-5 h-11 text-sm font-medium tracking-wide transition-colors text-white ${
+                    scrolled
+                        ? "bg-[#2E4D3C] hover:bg-[#223C2E]"
+                        : "bg-[#C77A63] hover:bg-[#b56a55] shadow-lg shadow-black/30"
+                }`;
+                // mobile toggle
+                mobileToggle.className = `lg:hidden p-2 rounded-full border transition-colors ${
+                    scrolled
+                        ? "border-[#E5E0D8] bg-white/80 text-[#1A1A1A]"
+                        : "border-white/40 bg-black/35 backdrop-blur-md text-white"
+                }`;
+            }
+            applyHeaderState();
+            window.addEventListener("scroll", applyHeaderState, {
+                passive: true,
+            });
+
+            /* ---------- MOBILE DRAWER ---------- */
+            const drawer = document.getElementById("mobile-drawer");
+            mobileToggle.addEventListener("click", () => {
+                const open = !drawer.classList.contains("hidden");
+                if (open) drawer.classList.add("hidden");
+                else drawer.classList.remove("hidden");
+                mobileToggle.innerHTML = open
+                    ? '<i data-lucide="menu"></i>'
+                    : '<i data-lucide="x"></i>';
+                window.lucide && window.lucide.createIcons();
+            });
+            document.querySelectorAll(".mobile-link").forEach(l => {
+                l.addEventListener("click", () => {
+                    drawer.classList.add("hidden");
+                    mobileToggle.innerHTML = '<i data-lucide="menu"></i>';
+                    window.lucide && window.lucide.createIcons();
+                });
+            });
+
+            /* ---------- BOOK CTA SCROLL ---------- */
+            function scrollToBooking() {
+                const el = document.getElementById("booking");
+                if (el)
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            document
+                .getElementById("header-book-btn")
+                .addEventListener("click", scrollToBooking);
+            document
+                .getElementById("hero-book-btn")
+                .addEventListener("click", scrollToBooking);
+            document
+                .getElementById("mobile-book-btn")
+                .addEventListener("click", () => {
+                    drawer.classList.add("hidden");
+                    mobileToggle.innerHTML = '<i data-lucide="menu"></i>';
+                    window.lucide && window.lucide.createIcons();
+                    scrollToBooking();
+                });
+
+            /* ---------- DATE DEFAULT ---------- */
+            (function () {
+                const today = new Date().toISOString().split("T")[0];
+                const dateEl = document.getElementById("bk-date");
+                dateEl.value = today;
+                dateEl.min = today;
+            })();
+
+            /* ---------- BOOKING FORM ---------- */
+            document
+                .getElementById("booking-form")
+                .addEventListener("submit", e => {
+                    e.preventDefault();
+                    const name = document
+                        .getElementById("bk-name")
+                        .value.trim();
+                    const date = document.getElementById("bk-date").value;
+                    const time = document.getElementById("bk-time").value;
+                    const guests = document.getElementById("bk-guests").value;
+                    const eventType = document.getElementById("bk-event").value;
+                    const notes = document
+                        .getElementById("bk-notes")
+                        .value.trim();
+                    if (!name) {
+                        showToast("Mohon isi nama Anda", "error");
+                        return;
+                    }
+                    const lines = [
+                        "Halo Casa Riverside, saya ingin reservasi:",
+                        "",
+                        `*Nama:* ${name}`,
+                        `*Tanggal:* ${date}`,
+                        `*Jam:* ${time} WIB`,
+                        `*Jumlah Tamu:* ${guests} orang`,
+                        `*Jenis Acara:* ${eventType}`,
+                        notes ? `*Catatan:* ${notes}` : "",
+                        "",
+                        "Terima kasih!",
+                    ]
+                        .filter(Boolean)
+                        .join("\n");
+                    const url = `https://wa.me/${BRAND.phoneIntl}?text=${encodeURIComponent(lines)}`;
+                    showToast("Mengarahkan ke WhatsApp...", "success");
+                    window.open(url, "_blank", "noopener,noreferrer");
+                });
+
+            /* ---------- NEWSLETTER FORM ---------- */
+            document
+                .getElementById("newsletter-form")
+                .addEventListener("submit", e => {
+                    e.preventDefault();
+                    const name = document
+                        .getElementById("nl-name")
+                        .value.trim();
+                    const contactRaw = document
+                        .getElementById("nl-contact")
+                        .value.trim();
+                    const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+                    const cleaned = contactRaw.replace(/[\s-]/g, "");
+                    const phoneRe = /^(\+?62|0)8\d{7,12}$/;
+                    let kind = null,
+                        val = contactRaw;
+                    if (emailRe.test(contactRaw)) kind = "Email";
+                    else if (phoneRe.test(cleaned)) kind = "No. WhatsApp";
+                    if (!kind) {
+                        showToast(
+                            "Mohon masukkan email atau nomor WhatsApp yang valid",
+                            "error"
+                        );
+                        return;
+                    }
+                    const lines = [
+                        "Halo Casa Riverside, saya ingin berlangganan promo, menu baru, & info event:",
+                        "",
+                        name ? `*Nama:* ${name}` : "",
+                        `*${kind}:* ${val}`,
+                        "",
+                        "Mohon dicatat ya, terima kasih!",
+                    ]
+                        .filter(Boolean)
+                        .join("\n");
+                    const url = `https://wa.me/${BRAND.phoneIntl}?text=${encodeURIComponent(lines)}`;
+                    showToast(
+                        "Mengarahkan ke WhatsApp tim marketing...",
+                        "success"
+                    );
+                    window.open(url, "_blank", "noopener,noreferrer");
+                });
+
+            /* ---------- REVIEWS CAROUSEL ---------- */
+            const reviewsTrack = document.getElementById("reviews-track");
+            document
+                .getElementById("reviews-prev")
+                .addEventListener("click", () =>
+                    reviewsTrack.scrollBy({ left: -380, behavior: "smooth" })
+                );
+            document
+                .getElementById("reviews-next")
+                .addEventListener("click", () =>
+                    reviewsTrack.scrollBy({ left: 380, behavior: "smooth" })
+                );
+
+            /* ---------- LIGHTBOX ---------- */
+            let lbIndex = null;
+            const lb = document.getElementById("lightbox");
+            const lbImage = document.getElementById("lb-image");
+            const lbCaption = document.getElementById("lb-caption");
+            const lbCounter = document.getElementById("lb-counter");
+            function openLightbox(idx) {
+                lbIndex = idx;
+                renderLightbox();
+                lb.classList.remove("hidden");
+                lb.classList.add("flex");
+                document.body.style.overflow = "hidden";
+            }
+            function closeLightbox() {
+                lbIndex = null;
+                lb.classList.add("hidden");
+                lb.classList.remove("flex");
+                document.body.style.overflow = "";
+            }
+            function nextLightbox() {
+                if (lbIndex === null) return;
+                lbIndex = (lbIndex + 1) % GALLERY.length;
+                renderLightbox();
+            }
+            function prevLightbox() {
+                if (lbIndex === null) return;
+                lbIndex = (lbIndex - 1 + GALLERY.length) % GALLERY.length;
+                renderLightbox();
+            }
+            function renderLightbox() {
+                const g = GALLERY[lbIndex];
+                lbImage.src = g.src;
+                lbImage.alt = g.alt;
+                lbCaption.textContent = g.alt;
+                lbCounter.textContent = `${lbIndex + 1} / ${GALLERY.length}`;
+            }
+            document
+                .getElementById("lb-close")
+                .addEventListener("click", closeLightbox);
+            document.getElementById("lb-prev").addEventListener("click", e => {
+                e.stopPropagation();
+                prevLightbox();
+            });
+            document.getElementById("lb-next").addEventListener("click", e => {
+                e.stopPropagation();
+                nextLightbox();
+            });
+            lb.addEventListener("click", e => {
+                if (e.target === lb) closeLightbox();
+            });
+            document
+                .getElementById("lb-figure")
+                .addEventListener("click", e => e.stopPropagation());
+            document.addEventListener("keydown", e => {
+                if (lbIndex === null) return;
+                if (e.key === "Escape") closeLightbox();
+                if (e.key === "ArrowRight") nextLightbox();
+                if (e.key === "ArrowLeft") prevLightbox();
+            });
+
+            /* ---------- COPYRIGHT YEAR ---------- */
+            document.getElementById("copyright-year").textContent =
+                new Date().getFullYear();
+
+            /* ---------- INTERSECTION OBSERVER (REVEAL) ---------- */
+            (function () {
+                const els = document.querySelectorAll(".reveal");
+                const io = new IntersectionObserver(
+                    entries => {
+                        entries.forEach(en => {
+                            if (en.isIntersecting) {
+                                en.target.classList.add("is-visible");
+                                io.unobserve(en.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.12 }
+                );
+                els.forEach(el => io.observe(el));
+            })();
+
+            /* ---------- FINAL LUCIDE PASS ---------- */
+            if (window.lucide) window.lucide.createIcons();
+        </script>
+    </body>
+</html>
